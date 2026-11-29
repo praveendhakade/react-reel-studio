@@ -1,5 +1,6 @@
 export type ReelLayout = "single" | "compare" | "output";
 export type ReelTemplate = "wrong" | "correct" | "cycle";
+export type HighlightColor = "red" | "green" | "blue" | "yellow" | "purple";
 
 export type ReelDraft = {
   number: string;
@@ -10,6 +11,7 @@ export type ReelDraft = {
   code: string;
   explanation: string;
   highlights: string;
+  highlightColor: HighlightColor;
   theme: string;
   layout: ReelLayout;
   correctCode: string;
@@ -28,6 +30,7 @@ export function createBlankDraft(layout: ReelLayout): ReelDraft {
     code: "",
     explanation: "",
     highlights: "",
+    highlightColor: "red",
     theme: "github-dark",
     layout,
     correctCode: "",

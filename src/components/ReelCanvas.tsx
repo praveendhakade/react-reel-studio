@@ -85,7 +85,7 @@ export default function ReelCanvas({
         ) : (
           <section className={styles.canvasCode}>
             <div className={styles.codeLabel}>SOURCE CODE</div>
-            {codePanel(reel.code, reel.highlights)}
+            {codePanel(reel.code, reel.highlights, `tone-${reel.highlightColor}`)}
             {reel.explanation && <p>{reel.explanation}</p>}
           </section>
         )}

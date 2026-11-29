@@ -162,6 +162,29 @@ export default function ReelEditor({
             </label>
             <div className={styles.twoCol}>
               {input("Highlight lines", "highlights", "e.g. 2-4, 8")}
+              {draft.layout === "single" ? (
+                <label className={styles.field}>
+                  <span>Highlight color</span>
+                  <Select
+                    size="small"
+                    value={draft.highlightColor}
+                    onChange={(event) =>
+                      onChange(
+                        "highlightColor",
+                        event.target.value as ReelDraft["highlightColor"],
+                      )
+                    }
+                  >
+                    <MenuItem value="red">Red</MenuItem>
+                    <MenuItem value="green">Green</MenuItem>
+                    <MenuItem value="blue">Blue</MenuItem>
+                    <MenuItem value="yellow">Yellow</MenuItem>
+                    <MenuItem value="purple">Purple</MenuItem>
+                  </Select>
+                </label>
+              ) : null}
+            </div>
+            <div className={styles.twoCol}>
               <label className={styles.field}>
                 <span>Syntax theme</span>
                 <Select
