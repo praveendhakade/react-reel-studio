@@ -141,13 +141,15 @@ export default function ReelEditor({
                 >
                   <MenuItem value="single">Single code</MenuItem>
                   <MenuItem value="compare">Wrong vs right</MenuItem>
+                  <MenuItem value="compare-stacked">Wrong vs right · stacked</MenuItem>
+                  <MenuItem value="two-options">Two code options</MenuItem>
                   <MenuItem value="output">Code + output</MenuItem>
                 </Select>
               </label>
             </div>
             <label className={styles.field}>
               <span>
-                {draft.layout === "compare" ? "Wrong code" : "Code snippet"}
+                {draft.layout.startsWith("compare") || draft.layout === "two-options" ? "First code option" : "Code snippet"}
                 <em>{draft.code.split("\n").length} lines</em>
               </span>
               <TextField
@@ -186,6 +188,26 @@ export default function ReelEditor({
             </div>
             <div className={styles.twoCol}>
               <label className={styles.field}>
+                <span>Code font size</span>
+                <Select
+                  size="small"
+                  value={draft.fontSize}
+                  onChange={(event) => onChange("fontSize", Number(event.target.value))}
+                >
+                  {[14, 16, 18, 20, 22, 24].map((size) => (
+                    <MenuItem key={size} value={size}>{size}px</MenuItem>
+                  ))}
+                </Select>
+              </label>
+            </div>
+            {(draft.layout.startsWith("compare") || draft.layout === "two-options") && (
+              <div className={styles.twoCol}>
+                {input("Wrong panel heading", "wrongHeading", "e.g. WRONG")}
+                {input("Right panel heading", "correctHeading", "e.g. RIGHT")}
+              </div>
+            )}
+            <div className={styles.twoCol}>
+              <label className={styles.field}>
                 <span>Syntax theme</span>
                 <Select
                   size="small"
@@ -199,7 +221,7 @@ export default function ReelEditor({
                 </Select>
               </label>
             </div>
-            {draft.layout === "compare" && (
+            {(draft.layout.startsWith("compare") || draft.layout === "two-options") && (
               <>
                 <label className={styles.field}>
                   <span>Correct code</span>

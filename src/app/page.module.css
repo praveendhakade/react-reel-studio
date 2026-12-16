@@ -6,3 +6,7 @@
 .stepTabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px 30px;border-bottom:1px solid #1b2330}.stepTabs button{border:1px solid #283243;border-radius:7px;padding:9px 10px;background:#101722;color:#8794a7;text-align:left;font-size:10px;cursor:pointer}.stepTabs button b{display:inline-grid;place-items:center;margin-right:7px;width:19px;height:19px;border-radius:50%;background:#1b2533;color:#aab8c9}.stepTabs .activeStep{border-color:#276164;color:#d8ffff;background:#10282d}.stepTabs .activeStep b{background:#1d6666;color:white}.formHint{font-size:10px;line-height:1.5;color:#64748a;margin:4px 0 0}.field :global(input::placeholder),.field :global(textarea::placeholder){color:#5f6e82;opacity:1}.canvasPlaceholder{color:#718097}
 
 .syntax :global(.tone-blue){background:linear-gradient(90deg,#4b9dff24,#4b9dff00);box-shadow:inset 2px 0 #62aaff}.syntax :global(.tone-yellow){background:linear-gradient(90deg,#f2c94c24,#f2c94c00);box-shadow:inset 2px 0 #f2c94c}.syntax :global(.tone-purple){background:linear-gradient(90deg,#b084f524,#b084f500);box-shadow:inset 2px 0 #b084f5}
+
+.compareStacked{grid-template-columns:1fr}.compareStacked .syntax :global(pre){font-size:var(--code-font-size,18px)!important}.syntax :global(pre){font-size:var(--code-font-size,18px)!important}
+
+.twoOptions .wrongCard,.twoOptions .rightCard{border-color:#34465a}.twoOptions .wrongCard .codeLabel b,.twoOptions .rightCard .codeLabel b{color:#62d6ce}.twoOptions .wrongCard>p,.twoOptions .rightCard>p{color:#aab8ca}

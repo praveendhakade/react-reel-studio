@@ -16,6 +16,7 @@ export default function ReelCanvas({
       highlights={highlights}
       tone={tone}
       theme={reel.theme}
+      fontSize={reel.fontSize}
     />
   );
   return (
@@ -46,18 +47,18 @@ export default function ReelCanvas({
         {reel.subtitle && (
           <p className={styles.canvasSubtitle}>{reel.subtitle}</p>
         )}
-        {reel.layout === "compare" ? (
-          <div className={styles.compareGrid}>
+        {reel.layout.startsWith("compare") || reel.layout === "two-options" ? (
+          <div className={`${styles.compareGrid} ${reel.layout === "compare-stacked" ? styles.compareStacked : ""} ${reel.layout === "two-options" ? styles.twoOptions : ""}`}>
             <section className={`${styles.canvasCode} ${styles.wrongCard}`}>
               <div className={styles.codeLabel}>
-                <b>×</b> WRONG
+                {reel.layout === "two-options" ? null : <b>×</b>} {reel.wrongHeading || (reel.layout === "two-options" ? "OPTION 1" : "WRONG")}
               </div>
               {codePanel(reel.code, reel.highlights, "tone-red")}
               {reel.explanation && <p>{reel.explanation}</p>}
             </section>
             <section className={`${styles.canvasCode} ${styles.rightCard}`}>
               <div className={styles.codeLabel}>
-                <b>✓</b> RIGHT
+                {reel.layout === "two-options" ? null : <b>✓</b>} {reel.correctHeading || (reel.layout === "two-options" ? "OPTION 2" : "RIGHT")}
               </div>
               {codePanel(
                 reel.correctCode,
@@ -85,7 +86,11 @@ export default function ReelCanvas({
         ) : (
           <section className={styles.canvasCode}>
             <div className={styles.codeLabel}>SOURCE CODE</div>
-            {codePanel(reel.code, reel.highlights, `tone-${reel.highlightColor}`)}
+            {codePanel(
+              reel.code,
+              reel.highlights,
+              `tone-${reel.highlightColor}`,
+            )}
             {reel.explanation && <p>{reel.explanation}</p>}
           </section>
         )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { codeToHtml } from "shiki";
 import styles from "../app/page.module.css";
 
@@ -10,6 +11,7 @@ type Props = {
   highlights: string;
   tone?: string;
   theme: string;
+  fontSize: number;
 };
 
 export default function CodePanel({
@@ -18,6 +20,7 @@ export default function CodePanel({
   highlights,
   tone,
   theme,
+  fontSize,
 }: Props) {
   const [html, setHtml] = useState("");
   const [error, setError] = useState("");
@@ -75,6 +78,7 @@ export default function CodePanel({
   return (
     <div
       className={styles.syntax}
+      style={{ "--code-font-size": `${fontSize}px` } as CSSProperties}
       dangerouslySetInnerHTML={{
         __html: html || "<pre>Highlighting code…</pre>",
       }}

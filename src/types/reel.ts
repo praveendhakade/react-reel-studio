@@ -1,4 +1,4 @@
-export type ReelLayout = "single" | "compare" | "output";
+export type ReelLayout = "single" | "compare" | "compare-stacked" | "two-options" | "output";
 export type ReelTemplate = "wrong" | "correct" | "cycle";
 export type HighlightColor = "red" | "green" | "blue" | "yellow" | "purple";
 
@@ -18,6 +18,9 @@ export type ReelDraft = {
   correctHighlights: string;
   correctExplanation: string;
   output: string;
+  fontSize: number;
+  wrongHeading: string;
+  correctHeading: string;
 };
 
 export function createBlankDraft(layout: ReelLayout): ReelDraft {
@@ -37,5 +40,8 @@ export function createBlankDraft(layout: ReelLayout): ReelDraft {
     correctHighlights: "",
     correctExplanation: "",
     output: "",
+    fontSize: 18,
+    wrongHeading: "WRONG",
+    correctHeading: "RIGHT",
   };
 }
